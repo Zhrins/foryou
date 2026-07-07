@@ -74,9 +74,9 @@
         .led-power::before {
             content: '';
             width: 8px; height: 8px;
-            background: #ff3838;
+            background: green;
             border-radius: 50%;
-            box-shadow: 0 0 6px #ff3838;
+            box-shadow: 0 0 6px green;
         }
 
         /* MAIN CRT SCREEN ZONE */
@@ -293,56 +293,6 @@
             color: #f1fa8c;
         }
 
-        /* GIFT APPLICATION CONTAINER */
-        .gift-app-ui {
-            width: 100%;
-            height: 100%;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: #111;
-            border: 2px solid #f1fa8c;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
-            padding: 10px;
-            position: absolute;
-            top: 0; left: 0;
-            z-index: 5;
-        }
-        .gift-app-header {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 11px;
-            color: #f1fa8c;
-            text-shadow: 0 0 5px rgba(241,250,140,0.5);
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        .gift-options-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            width: 100%;
-            max-width: 180px;
-        }
-        .gift-opt-btn {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 10px;
-            color: #fff;
-            background: #222;
-            border: 2px solid #444;
-            padding: 8px;
-            text-align: center;
-            border-radius: 6px;
-            transition: all 0.1s ease;
-        }
-        .gift-opt-btn.selected-gift-opt {
-            background: #f1fa8c;
-            color: #111;
-            border-color: #fff;
-            box-shadow: 0 0 10px rgba(241,250,140,0.8);
-            transform: scale(1.05);
-        }
-
         /* GRID CONTAINER */
         .grid-menu-container {
             position: relative;
@@ -381,46 +331,11 @@
         .grid-node[data-app="music"]   { background: #bb6bd9; }
         .grid-node[data-app="games"]   { background: #27ae60; }
 
-        /* THE SECRET CENTER YELLOW GIFT NODE */
-        .grid-node-gift {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            width: 75px;
-            height: 38px;
-            background: #f1fa8c;
-            color: #111;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 9px;
-            font-weight: bold;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 8px;
-            box-shadow: 0 4px 0 #b3b846, 0 4px 10px rgba(0,0,0,0.3);
-            z-index: 20;
-            opacity: 0;
-            pointer-events: none;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
-        }
-        /* Triggered via javascript once all 4 items unlocked */
-        .grid-node-gift.unlocked-visible {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
         /* OVERRIDES SELECTIONS ACCORDINGLY */
         .grid-node.active-select {
             outline: 3px solid #fff;
             box-shadow: 0 0 15px rgba(255,255,255,0.9), 0 5px 0 rgba(0,0,0,0.4);
             transform: scale(1.04);
-        }
-        .grid-node-gift.active-select {
-            outline: 3px solid #fff;
-            transform: translate(-50%, -50%) scale(1.08);
-            box-shadow: 0 0 20px rgba(241,250,140,1), 0 4px 0 #b3b846;
         }
 
         /* OVERLAY LAYAR FULLSCREEN FOCUS */
@@ -526,19 +441,18 @@
             opacity: 0;
             overflow: hidden;
             transition: max-height 4.5s cubic-bezier(0.1, 0.5, 0.3, 1), opacity 0.5s ease;
-            cursor: pointer; /* Menandakan kalau foto bisa diklik */
+            cursor: pointer;
         }
         .polaroid-paper.ing-down { max-height: 350px; opacity: 1; }
 
-        /* PERBAIKAN UTAMA: FOTO SEKARANG AMAN GAK AKAN KEPOTONG */
         .polaroid-img { 
             width: 100%; 
             aspect-ratio: 1/1; 
-            background-size: contain !important; /* Memaksa seluruh gambar masuk tanpa terpotong */
+            background-size: contain !important; 
             background-repeat: no-repeat !important;
             background-position: center !important; 
             border: 2px solid #222; 
-            background-color: #000000; /* Warna pelindung area kosong */
+            background-color: #000000; 
         }
         
         .polaroid-caption { color: #111; font-size: 15px; font-weight: bold; margin-top: 10px; text-align: center; font-family: sans-serif; }
@@ -746,7 +660,7 @@
         .dpad-c { position: absolute; width: 28px; height: 28px; top: 28px; left: 28px; background: #222; z-index: 2; }
 
         .ab-hardware-buttons { display: flex; gap: 14px; transform: rotate(-15deg); margin-right: 5px; }
-        .hw-circle { width: 42px; height: 42px; background: #eb5757; border-radius: 50%; border: none; box-shadow: 0 4px 0 #9c2b2b, 2px 4px 6px rgba(0,0,0,0.3); cursor: pointer; }
+        .hw-circle { width: 42px; height: 42px; background: #eb5757; border-radius: 50%; border: none; box-shadow: 0 4px 0 #9c2b2b, 2px 4px 6px rgba(0,0,0,0.3); cursor: pointer; bold}
 
         .system-footer-pills { display: flex; justify-content: center; gap: 15px; margin-top: 15px; padding-bottom: 5px; }
         .pill-shape { width: 40px; height: 9px; background: #999; border-radius: 10px; box-shadow: 0 3px 0 #666; }
@@ -761,7 +675,7 @@
     <div class="gameboy-body" id="hardwareShell">
         <div class="brand-header">
             <div class="led-power">POWER</div>
-            <div> BOY</div>
+            <div> Chrisella</div>
         </div>
 
         <div class="hardware-screen-zone">
@@ -795,14 +709,6 @@
                     </div>
                 </div>
 
-                <div class="gift-app-ui" id="internalGiftApp">
-                    <div class="gift-app-header">🎁 CHOOSE YOUR GIFT 🎁</div>
-                    <div class="gift-options-wrapper">
-                        <div class="gift-opt-btn selected-gift-opt" id="giftOpt-0">SESUAIKAN SENDIRI KA PADUKA NAWAL</div>
-                        <div class="gift-opt-btn" id="giftOpt-1">SESUAIKAN SENDIRI KA PADUKA NAWAL</div>
-                    </div>
-                </div>
-
             </div>
         </div>
 
@@ -813,7 +719,6 @@
                 <div class="grid-node" data-r="1" data-c="0" data-app="music">MUSIC</div>
                 <div class="grid-node" data-r="1" data-c="1" data-app="games">SNAKE</div>
             </div>
-            <div class="grid-node-gift" id="secretGiftNode" data-app="gift">GIFT</div>
         </div>
 
         <div class="bottom-hardware-zone">
@@ -827,8 +732,8 @@
                 <button class="dpad-gate" id="goRight"></button>
             </div>
             <div class="ab-hardware-buttons">
-                <button class="hw-circle" id="hwBtnB"></button>
-                <button class="hw-circle" id="hwBtnA"></button>
+                <button class="hw-circle" id="hwBtnB">B</button>
+                <button class="hw-circle" id="hwBtnA">A</button>
             </div>
         </div>
 
@@ -902,18 +807,12 @@
     // System Tracker Matrix Grid Nav
     let matrixRow = 0;
     let matrixCol = 0;
-    let isGiftSelected = false; 
     
     let modeFocusActive = false;
     let currentAppActive = "";
     let musicSubView = "list"; 
-    let selectedGiftIndex = 0; 
-
-    let openedMenus = { message: false, gallery: false, music: false, games: false };
-    let giftUnlocked = false;
 
     const gridNodes = document.querySelectorAll('.grid-node');
-    const secretGiftNode = document.getElementById('secretGiftNode');
     const hardwareShell = document.getElementById('hardwareShell');
     const focusMessageLayout = document.getElementById('focusMessageLayout');
     const focusGalleryLayout = document.getElementById('focusGalleryLayout');
@@ -922,7 +821,6 @@
     
     const globalPlaylistAudio = document.getElementById('globalPlaylistAudio');
     const internalMusicApp = document.getElementById('internalMusicApp');
-    const internalGiftApp = document.getElementById('internalGiftApp');
     const musicViewList = document.getElementById('musicViewList');
     const musicViewPlayer = document.getElementById('musicViewPlayer');
     const trackListWrapper = document.getElementById('trackListWrapper');
@@ -958,7 +856,14 @@
 
     const databaseSongs = [
         { title: "Amin Paling Serius", artist: "Sal Priadi & Nadin Amizah", src: "https://github.com/Zhrins/foryou/raw/refs/heads/main/Sal_Priadi_Nadin_Amizah_-_Amin_Paling_Serius_(mp3.pm).mp3" },
-       
+        { title: "Shape Of My Heart",
+        artist: "Backstreet Boy",
+        src: "https://github.com/Zhrins/foryou/raw/refs/heads/main/Backstreet_Boys_-_Shape_of_My_Heart_(mp3.pm).mp3"
+        },
+       { title: "Bunga Maaf",
+       artist: "The Lantis",
+       src: "https://github.com/Zhrins/foryou/raw/refs/heads/main/The_Lantis_-_Bunga_Maaf_(mp3.pm).mp3"
+       },
     ];
     let selectedSongIndex = 0;
     let currentlyPlayingIndex = -1;
@@ -1009,19 +914,6 @@
         });
     }
 
-    function updateGiftOptionSelection() {
-        document.getElementById('giftOpt-0').classList.remove('selected-gift-opt');
-        document.getElementById('giftOpt-1').classList.remove('selected-gift-opt');
-        document.getElementById(`giftOpt-${selectedGiftIndex}`).classList.add('selected-gift-opt');
-    }
-
-    function checkSecretUnlockCondition() {
-        if (!giftUnlocked && openedMenus.message && openedMenus.gallery && openedMenus.music && openedMenus.games) {
-            giftUnlocked = true;
-            secretGiftNode.classList.add('unlocked-visible');
-        }
-    }
-
     function formatTimeDigits(seconds) {
         if (isNaN(seconds)) return "00:00";
         let mins = Math.floor(seconds / 60);
@@ -1044,18 +936,12 @@
     globalPlaylistAudio.addEventListener('pause', () => { playerAlbumArt.style.animationPlayState = "paused"; buildTracklistUI(); });
 
     function renderSelectionState() {
-        if(isGiftSelected) {
-            gridNodes.forEach(node => node.classList.remove('active-select'));
-            secretGiftNode.classList.add('active-select');
-        } else {
-            secretGiftNode.classList.remove('active-select');
-            gridNodes.forEach(node => {
-                let r = parseInt(node.getAttribute('data-r'));
-                let c = parseInt(node.getAttribute('data-c'));
-                if(r === matrixRow && c === matrixCol) node.classList.add('active-select');
-                else node.classList.remove('active-select');
-            });
-        }
+        gridNodes.forEach(node => {
+            let r = parseInt(node.getAttribute('data-r'));
+            let c = parseInt(node.getAttribute('data-c'));
+            if(r === matrixRow && c === matrixCol) node.classList.add('active-select');
+            else node.classList.remove('active-select');
+        });
     }
 
     function openPlayerPage(index) {
@@ -1082,10 +968,6 @@
     }
 
     function activateFocusScreen(appTarget) {
-        if(openedMenus.hasOwnProperty(appTarget)) {
-            openedMenus[appTarget] = true;
-        }
-
         if(appTarget === 'music') {
             modeFocusActive = true;
             currentAppActive = "music";
@@ -1094,15 +976,6 @@
             musicViewPlayer.style.display = "none";
             internalMusicApp.style.display = "flex";
             buildTracklistUI();
-            return;
-        }
-
-        if(appTarget === 'gift') {
-            modeFocusActive = true;
-            currentAppActive = "gift";
-            selectedGiftIndex = 0;
-            updateGiftOptionSelection();
-            internalGiftApp.style.display = "flex";
             return;
         }
 
@@ -1149,15 +1022,7 @@
                 internalMusicApp.style.display = "none";
                 modeFocusActive = false;
                 currentAppActive = "";
-                checkSecretUnlockCondition();
             }
-            return;
-        }
-
-        if(currentAppActive === "gift") {
-            internalGiftApp.style.display = "none";
-            modeFocusActive = false;
-            currentAppActive = "";
             return;
         }
 
@@ -1180,7 +1045,6 @@
             hardwareShell.offsetHeight; 
             hardwareShell.style.opacity = "1";
             hardwareShell.style.transform = "scale(1)";
-            checkSecretUnlockCondition();
         }, 250);
     }
 
@@ -1288,22 +1152,12 @@
                     if (globalPlaylistAudio.paused) globalPlaylistAudio.play().catch(e=>console.log(e));
                     else globalPlaylistAudio.pause();
                 }
-            } else if (currentAppActive === "gift") {
-                if(selectedGiftIndex === 0) {
-                    alert("SESUAIKAN SENDIRI KA PADUKA NAWAL");
-                } else {
-                    alert("SESUAIKAN SENDIRI KA PADUKA NAWAL");
-                }
             }
             return;
         }
 
-        if(isGiftSelected) {
-            activateFocusScreen("gift");
-        } else {
-            let selectedNode = document.querySelector('.grid-node.active-select');
-            if(selectedNode) activateFocusScreen(selectedNode.getAttribute('data-app'));
-        }
+        let selectedNode = document.querySelector('.grid-node.active-select');
+        if(selectedNode) activateFocusScreen(selectedNode.getAttribute('data-app'));
     }
 
     // INTERFACE CONTROLS
@@ -1316,34 +1170,27 @@
     document.getElementById('goUp').addEventListener('click', (e) => { 
         e.preventDefault();
         if(!modeFocusActive) {
-            if(giftUnlocked && matrixRow === 1 && !isGiftSelected) { isGiftSelected = true; } 
-            else if(isGiftSelected) { isGiftSelected = false; matrixRow = 0; }
-            else if(matrixRow > 0) { matrixRow--; }
+            if(matrixRow > 0) { matrixRow--; }
             renderSelectionState();
         }
         else if(currentAppActive === 'music' && musicSubView === "list") { if(selectedSongIndex > 0) { selectedSongIndex--; updateTracklistSelection(); } }
-        else if(currentAppActive === 'gift') { if(selectedGiftIndex > 0) { selectedGiftIndex--; updateGiftOptionSelection(); } }
         else if(currentAppActive === 'games') changeSnakeDirection("UP");
     });
 
     document.getElementById('goDown').addEventListener('click', (e) => { 
         e.preventDefault();
         if(!modeFocusActive) {
-            if(giftUnlocked && matrixRow === 0 && !isGiftSelected) { isGiftSelected = true; }
-            else if(isGiftSelected) { isGiftSelected = false; matrixRow = 1; }
-            else if(matrixRow < 1) { matrixRow++; }
+            if(matrixRow < 1) { matrixRow++; }
             renderSelectionState();
         }
         else if(currentAppActive === 'music' && musicSubView === "list") { if(selectedSongIndex < databaseSongs.length - 1) { selectedSongIndex++; updateTracklistSelection(); } }
-        else if(currentAppActive === 'gift') { if(selectedGiftIndex < 1) { selectedGiftIndex++; updateGiftOptionSelection(); } }
         else if(currentAppActive === 'games') changeSnakeDirection("DOWN");
     });
 
     document.getElementById('goLeft').addEventListener('click', (e) => { 
         e.preventDefault(); 
         if(!modeFocusActive) {
-            if(isGiftSelected) { isGiftSelected = false; matrixCol = 0; }
-            else if(matrixCol > 0) { matrixCol--; }
+            if(matrixCol > 0) { matrixCol--; }
             renderSelectionState();
         } 
         else if(currentAppActive === 'games') changeSnakeDirection("LEFT"); 
@@ -1352,8 +1199,7 @@
     document.getElementById('goRight').addEventListener('click', (e) => { 
         e.preventDefault(); 
         if(!modeFocusActive) {
-            if(isGiftSelected) { isGiftSelected = false; matrixCol = 1; }
-            else if(matrixCol < 1) { matrixCol++; }
+            if(matrixCol < 1) { matrixCol++; }
             renderSelectionState();
         } 
         else if(currentAppActive === 'games') changeSnakeDirection("RIGHT"); 
@@ -1377,37 +1223,29 @@
         let key = e.key.toLowerCase();
         if(e.key === 'ArrowUp' || key === 'w') { 
             if(!modeFocusActive) {
-                if(giftUnlocked && matrixRow === 1 && !isGiftSelected) isGiftSelected = true;
-                else if(isGiftSelected) { isGiftSelected = false; matrixRow = 0; }
-                else if(matrixRow > 0) matrixRow--;
+                if(matrixRow > 0) matrixRow--;
                 renderSelectionState();
             }
             else if(currentAppActive === 'music' && musicSubView === "list") { if(selectedSongIndex > 0) { selectedSongIndex--; updateTracklistSelection(); } }
-            else if(currentAppActive === 'gift') { if(selectedGiftIndex > 0) { selectedGiftIndex--; updateGiftOptionSelection(); } }
             else if(currentAppActive === 'games') changeSnakeDirection("UP");
         }
         if(e.key === 'ArrowDown' || key === 's') { 
             if(!modeFocusActive) {
-                if(giftUnlocked && matrixRow === 0 && !isGiftSelected) isGiftSelected = true;
-                else if(isGiftSelected) { isGiftSelected = false; matrixRow = 1; }
-                else if(matrixRow < 1) matrixRow++;
+                if(matrixRow < 1) matrixRow++;
                 renderSelectionState();
             }
             else if(currentAppActive === 'music' && musicSubView === "list") { if(selectedSongIndex < databaseSongs.length - 1) { selectedSongIndex++; updateTracklistSelection(); } }
-            else if(currentAppActive === 'gift') { if(selectedGiftIndex < 1) { selectedGiftIndex++; updateGiftOptionSelection(); } }
             else if(currentAppActive === 'games') changeSnakeDirection("DOWN");
         }
         if(e.key === 'ArrowLeft' || key === 'a') { 
             if(!modeFocusActive) {
-                if(isGiftSelected) { isGiftSelected = false; matrixCol = 0; }
-                else if(matrixCol > 0) { matrixCol--; }
+                if(matrixCol > 0) { matrixCol--; }
                 renderSelectionState();
             } else if(currentAppActive === 'games') changeSnakeDirection("LEFT"); 
         }
         if(e.key === 'ArrowRight' || key === 'd') { 
             if(!modeFocusActive) {
-                if(isGiftSelected) { isGiftSelected = false; matrixCol = 1; }
-                else if(matrixCol < 1) { matrixCol++; }
+                if(matrixCol < 1) { matrixCol++; }
                 renderSelectionState();
             } else if(currentAppActive === 'games') changeSnakeDirection("RIGHT"); 
         }
