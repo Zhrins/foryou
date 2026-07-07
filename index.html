@@ -732,8 +732,8 @@
                 <button class="dpad-gate" id="goRight"></button>
             </div>
             <div class="ab-hardware-buttons">
-                <button class="hw-circle" id="hwBtnB">B</button>
-                <button class="hw-circle" id="hwBtnA">A</button>
+                <button class="hw-circle" id="hwBtnB">O</button>
+                <button class="hw-circle" id="hwBtnA">X</button>
             </div>
         </div>
 
@@ -841,7 +841,8 @@
     const packetSurat = [
         "hay chris\n\nhappy birthday\n\nsemoga panjang umur dan sehat selalu ya!, makan sama tidurnya dijaga, jangan terlalu sering telat makan atau bergadang terus\n\naku cuma mau ngucapin selamat ulang tahun ke kamu yang ke 15 tahun.. dan mungkin suatu hari kamu bisa ngobrol atau ngetreat aku sebagaimana kita temen aja ya hehe, mungkin aku yang salah paham tentang kamu, and always be happy.",
         "and at the end\n\nkita ga pernah saling deket ya? mungkin emang dari kitanya gabisa deket dan aku ngerti kenapa kita gabisa deket karena kamu punya alasan yang mungkin aku gatau ya.. jadi gitu",
-        "dan mungkin kamu juga udah ketemu sama cowo type kamu atau begimana ya...\n\naku ikut seneng aja si mau begimanapun itu hak kamu buat suka sama seseorang jadi..\n\npermintaan aku gabanyak cuma satu aja, aku mau kamu nganggep semua hal yang dulu2 kita pernah lakuin lupain aja oke? aku mau kita jadi temen lagi gimana semestinya temen biasa,\n\nmakasi ya hehe udah jadi bagian lembaran yang baik di hidup aku hehe"
+        "dan mungkin kamu juga udah ketemu sama cowo type kamu atau begimana ya...\n\naku ikut seneng aja si mau begimanapun itu hak kamu buat suka sama seseorang jadi..\n\npermintaan aku gabanyak cuma satu aja, aku mau kamu nganggep semua hal yang dulu2 kita pernah lakuin lupain aja oke? aku mau kita jadi temen lagi gimana semestinya temen biasa,\n\nmakasi ya hehe udah jadi bagian lembaran yang baik di hidup aku hehe",
+        "bolee diliat foto2nya ya?\natau ga coba dengerin lagu nya,enak koo hehe\n\nMakasih >3"
     ];
     let activeSuratIndex = 0;
 
@@ -1111,9 +1112,9 @@
         isGameOver = true;
         stopSnakeEngine();
         const popupTextNode = document.getElementById('customSweetGameOverText');
-        if(snakeScore <= 30) popupTextNode.innerHTML = `Score kamu: <b>${snakeScore}</b><br>gapapa cantikk kalah jugaa yang penting kamu happyyy ❤️`;
-        else if(snakeScore <= 70) popupTextNode.innerHTML = `Score kamu: <b>${snakeScore}</b><br>Wihh keren banget mainnya, tapi jangan sampai kecapean yaa cantikk bbee! 💕`;
-        else popupTextNode.innerHTML = `Score kamu: <b>${snakeScore}</b><br>Gokill rekor baruu! Kamu emang paling hebat deh tiada tandingannya 🏆👑`;
+        if(snakeScore <= 10) popupTextNode.innerHTML = `Score kamu: <b>${snakeScore}</b><br>gapapa bisa ngulang ko, ayo semangat hehe!`;
+        else if(snakeScore <= 70) popupTextNode.innerHTML = `Score kamu: <b>${snakeScore}</b><br>itu bisaa, ayo lanjut lagi semangat!!`;
+        else popupTextNode.innerHTML = `Score kamu: <b>${snakeScore}</b><br>oke baguss, lanjut lagi!`;
         document.getElementById('cuteGameOverPopup').classList.add('triggered');
     }
     function updateSnakeFrame() {
